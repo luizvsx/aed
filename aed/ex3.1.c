@@ -1,23 +1,24 @@
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include<stdlib.h>
+#include<string.h>
 
-#define MAX_NAME_SIZE 10
+// Funções para manipulação dos contatos
+void * incluir(void * pBuffer, void ** lista);
+void * apagar(void * pBuffer, void ** lista);
+void * buscar(void * pBuffer, void ** lista);
+void * listar(void * pBuffer, void ** lista);
 
-int main() {
-    // Tamanho do buffer (em bytes)
-    int bufferSize = 0;
-    // Ponteiro para o buffer
-    void *buffer = NULL;
+int main(){
 
-    // Variável para controle do loop
     int sair = 0;
-
-    // Número de contatos na agenda
-    int numContatos = 0;
-
-    // Vetor de ponteiros para os contatos
     void **contatos = NULL;
+
+    // Aloca espaço para o buffer principal
+    void *pBuffer = malloc(sizeof(int *));
+    if(pBuffer == NULL){
+        printf("Erro ao alocar memoria");
+        exit(1);
+    }
 
     while (!sair) {
         // Mostra o menu de opções
@@ -38,164 +39,154 @@ int main() {
             case 0: // Sair
                 sair = 1;
                 break;
-
-            case 1: { // Adicionar contato em ordem alfabética
-                // Aumenta o tamanho do buffer para caber mais um contato
-                bufferSize += sizeof(void*);
-                buffer = realloc(buffer, bufferSize);
-
-                // Lê as informações do contato
-                char *nome = malloc(MAX_NAME_SIZE);
-                int idade;
-                char *telefone = malloc(11); // Número de telefone com DDD e hífen
-                printf("\nDigite as informacoes do contato:\n");
-                printf("Nome (max. %d caracteres): ", MAX_NAME_SIZE);
-                scanf("%s", nome);
-                printf("Idade: ");
-                scanf("%d", &idade);
-                printf("Telefone (apenas numeros, com DDD e hifen): ");
-                scanf("%s", telefone);
-
-                // Cria uma nova área de memória para o contato
-                char *contato = malloc(MAX_NAME_SIZE + 1 + 3 + 1 + 11 + 1);
-                sprintf(contato, "%s %d %s", nome, idade, telefone);
-
-                // Libera a memória alocada para o nome e telefone
-                free(nome);
-                free(telefone);
-
-                // Adiciona o contato no buffer
-                contatos = (void**) buffer;
-                contatos[numContatos] = contato;
-                numContatos++;
-
-                // Ordena os contatos
-                for (int i = 0; i < numContatos - 1; i++) {
-                    for (int j = i + 1; j < numContatos; j++) {
-                        if (strcmp(contatos[i], contatos[j]) > 0) {
-                            char *aux = contatos[i];
-                            contatos[i] = contatos[j];
-                            contatos[j] = aux;
-                        }
-                    }
-                }
-
-                printf("Contato adicionado com sucesso!\n");
+            case 1:
+                // Adiciona um contato na heap e ordena
+                pBuffer = incluir(pBuffer, contatos);
                 break;
-                
-            }
-
-            case 2: { // Remover contato
-                if (numContatos == 0) {
-                    printf("Nao ha contatos na agenda!\n");
-                    break;
-                }
-
-                // Lê o nome do contato a ser removido
-                char nome[MAX_NAME_SIZE];
-                printf("\nDigite o nome do contato a ser removido: ");
-                scanf("%s", nome);
-
-                // Procura o contato na agenda
-                int i;
-                for (i = 0; i < numContatos; i++) {
-                    if (strcmp(contatos[i], nome) == 0) {
-                        // Libera a memória alocada para o contato
-                        free(contatos[i]);
-
-                                            // Removendo o ponteiro do vetor de contatos
-                    for (int j = i; j < numContatos - 1; j++) {
-                        contatos[j] = contatos[j + 1];
-                    }
-                    numContatos--;
-                    free(contatos);
-                    printf("Contato removido com sucesso!\n");
-                    break;
-                }
-            }
-
-            if (i == numContatos) {
-                printf("Contato nao encontrado na agenda!\n");
-            }
-
-            break;
-        }
-
-        case 3: { // Buscar contato
-            if (numContatos == 0) {
-                printf("Nao ha contatos na agenda!\n");
+            case 2:
+                // Remove um contato
+                pBuffer = apagar(pBuffer, contatos);
                 break;
-            }
-
-            // Lê o nome do contato a ser buscado
-            char nome[MAX_NAME_SIZE];
-            printf("\nDigite o nome do contato a ser buscado: ");
-            scanf("%s", nome);
-
-            // Procura o contato na agenda
-            int i;
-            for (i = 0; i < numContatos; i++) {
-                if (strcmp(contatos[i], nome) == 0) {
-                    // Imprime as informações do contato
-                    char *ptrNome = contatos[i];
-                    int idade = *(int*)(ptrNome + MAX_NAME_SIZE);
-                    char *telefone = ptrNome + MAX_NAME_SIZE + sizeof(int);
-                    printf("Nome: %s\n", ptrNome);
-                    printf("Idade: %d\n", idade);
-                    printf("Telefone: %s\n", telefone);
-                    break;
-                }
-            }
-
-            if (i == numContatos) {
-                printf("Contato nao encontrado na agenda!\n");
-            }
-
-            break;
-        }
-
-        case 4: { // Listar contatos
-            if (numContatos == 0) {
-                printf("Nao ha contatos na agenda!\n");
+            case 3:
+                // Busca um contato
+                pBuffer = buscar(pBuffer, contatos);
                 break;
-            }
-
-            printf("\nContatos na agenda:\n");
-            for (int i = 0; i < numContatos; i++) {
-                // Imprime as informações do contato
-                char *ptrNome = contatos[i];
-                int idade = *(int*)(ptrNome + MAX_NAME_SIZE);
-                char *telefone = ptrNome + MAX_NAME_SIZE + sizeof(int);
-                printf("%d. Nome: %s\n", i+1, ptrNome);
-                printf("   Idade: %d\n", idade);
-                printf("   Telefone: %s\n", telefone);
-            }
-
-            break;
+            case 4:
+                // Lista todos os contatos
+                pBuffer = listar(pBuffer, contatos);
+                break;
+            default:
+                printf("Opcao invalida\n");
+                break;
         }
-
-        default:
-            printf("Opcao invalida!\n");
-            break;
     }
+
+    // Libera a memória alocada para a lista duplamente ligada
+    void * atual = *contatos;
+    while(atual != NULL) {
+        void * proximo = *(void **) atual;
+        free(atual);
+        atual = proximo;
+    }
+
+    // Libera a memória alocada para o buffer principal
+    free(pBuffer);
+
+    return 0;
 }
-//liberar com free os ponteiros para cada contato na agenda individualmente
 
+// Adiciona um contato na heap e ordena
+void * incluir(void * pBuffer, void ** lista) {
+    // Lê os dados do novo contato
+    char *nome = malloc(sizeof(char) * 10);
+    int *idade = malloc(sizeof(int));
+    int *telefone = malloc(sizeof(int));
+    printf("Nome: ");
+    scanf("%s", nome);
+    printf("Idade: ");
+    scanf("%d", idade);
+    printf("Telefone: ");
+    scanf("%d", telefone);
 
-
-// Libera a memória alocada para os contatos
-for (int i = 0; i < numContatos; i++) {
-    free(contatos[i]);
-    
+    // Cria um novo nodo na lista duplamente ligada para armazenar o novo contato
+    void * novoNodo = malloc(sizeof(void *) + sizeof(char *) + sizeof(int *) + sizeof(int *));
+    if(novoNodo == NULL){
+        printf("Erro ao alocar memoria");
+        exit(1);
+    }
+*(void **)novoNodo = NULL;
+*(char **)(novoNodo + sizeof(void *)) = nome;
+*(int **)(novoNodo + sizeof(void *) + sizeof(char *)) = idade;
+*(int **)(novoNodo + sizeof(void *) + sizeof(char *) + sizeof(int *)) = telefone;
+// Insere o novo nodo na lista duplamente ligada em ordem alfabética
+void * atual = *lista;
+void * anterior = NULL;
+while (atual != NULL && strcmp(*(char **)(atual + sizeof(void *)), nome) < 0) {
+    anterior = atual;
+    atual = *(void **) atual;
 }
-free(contatos);
-free(buffer);
-free(bufferSize);
-free(sair);
-free(numContatos);
-free(contatos);
+if (anterior == NULL) {
+    *lista = novoNodo;
+} else {
+    *(void **) anterior = novoNodo;
+}
+*(void **) novoNodo = atual;
 
+// Retorna o buffer principal
+return pBuffer;
+}
 
-return 0;
+// Remove um contato
+void * apagar(void * pBuffer, void ** lista) {
+// Lê o nome do contato a ser removido
+char *nome = malloc(sizeof(char) * 10);
+printf("Nome: ");
+scanf("%s", nome);
+// Busca o nodo correspondente na lista duplamente ligada
+void * atual = *lista;
+void * anterior = NULL;
+while (atual != NULL && strcmp(*(char **)(atual + sizeof(void *)), nome) != 0) {
+    anterior = atual;
+    atual = *(void **) atual;
+}
 
+// Se encontrou o nodo, remove-o da lista e libera a memória alocada
+if (atual != NULL) {
+    if (anterior == NULL) {
+        *lista = *(void **) atual;
+    } else {
+        *(void **) anterior = *(void **) atual;
+    }
+    free(*(char **)(atual + sizeof(void *)));
+    free(*(int **)(atual + sizeof(void *) + sizeof(char *)));
+    free(*(int **)(atual + sizeof(void *) + sizeof(char *) + sizeof(int *)));
+    free(atual);
+} else {
+    printf("Contato nao encontrado\n");
+}
+
+// Retorna o buffer principal
+return pBuffer;
+}
+
+// Lista todos os contatos
+void * listar(void * pBuffer, void ** lista) {
+// Percorre a lista duplamente ligada e mostra os dados de cada contato
+void * atual= *lista;
+if (atual == NULL) {
+printf("Lista vazia\n");
+} else {
+while (atual != NULL) {
+printf("\nNome: %s\n", *(char **)(atual + sizeof(void *)));
+printf("Idade: %d\n", **(int **)(atual + sizeof(void *) + sizeof(char *)));
+printf("Telefone: %d\n", **(int **)(atual + sizeof(void *) + sizeof(char *) + sizeof(int *)));
+atual = *(void **) atual;
+}
+}
+
+// Retorna o buffer principal
+return pBuffer;
+}
+
+// Busca um contato
+void * buscar(void * pBuffer, void ** lista) {
+// Lê o nome do contato a ser buscado
+char *nome = malloc(sizeof(char) * 10);
+printf("Nome: ");
+scanf("%s", nome);
+// Busca o nodo correspondente na lista duplamente ligada e mostra os dados do contato
+void * atual = *lista;
+while (atual != NULL && strcmp(*(char **)(atual + sizeof(void *)), nome) != 0) {
+atual = *(void **) atual;
+}
+if (atual == NULL) {
+printf("Contato nao encontrado\n");
+} else {
+printf("\nNome: %s\n", *(char **)(atual + sizeof(void *)));
+printf("Idade: %d\n", **(int **)(atual + sizeof(void *) + sizeof(char *)));
+printf("Telefone: %d\n", **(int **)(atual + sizeof(void *) + sizeof(char *) + sizeof(int *)));
+}
+
+// Retorna o buffer principal
+return pBuffer;
 }
