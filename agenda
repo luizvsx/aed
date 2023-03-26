@@ -12,9 +12,9 @@ void *ExitProgam(void **pFirst, void **pAtual, void **pAnterior);
 
 int main()
 {   
-    void **pFirst = malloc(sizeof(int));
-    void **pAtual = malloc(sizeof(int));
-    void **pAnterior = malloc(sizeof(int));
+    void **pFirst = malloc(sizeof(void *));
+    void **pAtual = malloc(sizeof(void *));
+    void **pAnterior = malloc(sizeof(void *));
 
     *pFirst = NULL;
     
@@ -86,7 +86,8 @@ void *InserirInicio(void **pFirst, void **pAtual, void **pAnterior)
         {
 			if(strcmp((char *)contatos, (char *)(*pAtual)) < 0)
             {	//compara os nomes
-				if((int *)*pAtual == (int *)*pFirst){ //verifica se será adicionado no topo da lista
+				if((int *)*pAtual == (int *)*pFirst)
+                { //verifica se será adicionado no topo da lista
 					*pFirst = contatos;	//atualiza o ponteiro para o primeiro
 					*(int *)(contatos + ((sizeof(char) * 10) + (sizeof(int) * 2))) = *(int *)pAtual; //atualiza o next
 					*(int *)(contatos + ((sizeof(char) * 10) + (sizeof(int) * 2) + sizeof(int))) = 0; //atualiza o prev
@@ -94,23 +95,22 @@ void *InserirInicio(void **pFirst, void **pAtual, void **pAnterior)
 					*(int *)(*pAtual + ((sizeof(char) * 10) + (sizeof(int) * 2))) = 0;	//atualiza o next da pessoa atual
 					*(void **)(*pAtual + ((sizeof(char) * 10) + (sizeof(int) * 2) + sizeof(int))) = contatos; //atualiza o prev da pessoa atual
 
-
-                    }
-                    else //será no final 
-                    {
-                        *(int *)(contatos + ((sizeof(char) * 10) + (sizeof(int)* 2))) = 0; //att prox
-                        *(int *)(contatos + ((sizeof(char) * 10) + (sizeof(int)* 2)+ sizeof(int))) = *(int *)pAtual; //att prev
-                        
-                    *(void **)(*pAtual + ((sizeof(char) * 10) + (sizeof(int) * 2))) = contatos; //atualiza o next da pessoa atual
-					*(int *)(*pAtual + ((sizeof(char) * 10) + (sizeof(int) * 2) + sizeof(int))) = 0; //atualiza o prev da pessoa atual
-                    }
-                
                 }
-            }   else //se tem mais de um elemento e a string do primeiro for maior que a do novo contato
+            }else //será no final 
+            {
+                *(int *)(contatos + ((sizeof(char) * 10) + (sizeof(int)* 2))) = 0; //att prox
+                *(int *)(contatos + ((sizeof(char) * 10) + (sizeof(int)* 2)+ sizeof(int))) = *(int *)pAtual; //att prev
+                        
+                *(void **)(*pAtual + ((sizeof(char) * 10) + (sizeof(int) * 2))) = contatos; //atualiza o next da pessoa atual
+				*(int *)(*pAtual + ((sizeof(char) * 10) + (sizeof(int) * 2) + sizeof(int))) = 0; //atualiza o prev da pessoa atual
+             }
+                
+                
+        }else //se tem mais de um elemento e a string do primeiro for maior que a do novo contato
                 {   
                 while(*(int *)*pAtual !=0) 
                     {
-                        if(strcmp((char *)*pAtual, (char *)contatos) < 0)
+                        if(strcmp((char *)contatos, (char *)(*pAtual)) < 0)
                         {
                             if((int *)*pAtual == (int *)*pFirst)
                             {
@@ -144,12 +144,11 @@ void *InserirInicio(void **pFirst, void **pAtual, void **pAnterior)
                         }
                        
                 
-            *(int *)pAtual = *(int *)(*pAtual + ((sizeof(char) * 10) + (sizeof(int) * 2))); //incrementa o atual para o proximo contato
-        }
-    }                  
-}    
-        
-return 0;
+                         *(int *)pAtual = *(int *)(*pAtual + ((sizeof(char) * 10) + (sizeof(int) * 2))); //incrementa o atual para o proximo contato
+            }
+        }                  
+    }    
+    return 0;    
 }
                    
 
@@ -181,6 +180,7 @@ void *RemoverInicio(void **pFirst, void **pAtual)
             printf("\nNome encontrado!");
             // atualiza os ponteiros de forma a remover o elemento
             *(int *)(prev + ((sizeof(char) * 10) + sizeof(int) * 2)) = *(int *)(*pAtual + ((sizeof(char) * 10) + sizeof(int) * 2));
+            //Atualiza o ponteiro prev para apontar para o próximo nó da lista, removendo o nó atual.
             free(*pAtual);
             free(buscaremove);
             printf("\nNome removido com sucesso!");
@@ -188,10 +188,12 @@ void *RemoverInicio(void **pFirst, void **pAtual)
         }
         prev = *pAtual;
         *pAtual = *(void **)(*pAtual + ((sizeof(char) * 10) + sizeof(int) * 2));
+        //Atualiza o ponteiro *pAtual para apontar para o próximo nó na lista
     }
 
     printf("\nNome nao encontrado!");
     free(buscaremove);
+return 0;
 }
 
 
@@ -244,15 +246,24 @@ void *Buscar(void **pFirst, void **pAtual){
 
 
 void *ExitProgam(void **pFirst, void **pAtual, void **pAnterior){
-    void *contatos = malloc((sizeof(char)*10) + sizeof(int) * 4);
-    contatos = *pFirst;
-    while(contatos != NULL){
-        contatos = (contatos + ((sizeof(char) * 10)));
-        free(contatos);
-    }
-    free(pFirst);
-    free(pAtual);
-    free(pAnterior);
-    exit(0);
-}
+   void *delete; //ponteiro para o endereço dos dados
 
+	if(pFirst){
+		while(1){
+			delete = *(void **)(pFirst);
+			if(*(int *)(*pFirst + ((sizeof(char) * 10) + (sizeof(int) * 2))) == 0){ //verifica se só tem um cadastro para não incrementar
+				free(delete);
+				
+				free(pFirst);
+                free(pAnterior);
+				free(pAtual);
+
+				exit(0);
+			}
+
+			*(int *)pFirst = *(int *)(*pFirst + ((sizeof(char) * 10) + (sizeof(int) * 2))); //"pFirst" para apontar para o próximo nó
+			free(delete);
+		}
+	}
+	return(0);
+}
