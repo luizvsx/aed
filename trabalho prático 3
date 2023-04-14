@@ -1,1 +1,68 @@
 
+#include <stdio.h>
+#include<stdlib.h>
+
+typedef struct no{
+    int conteudo;
+    struct no *left, *right;
+}No;
+
+typedef struct{
+    No *raiz;
+}ArvB;
+
+No* inserir (No *raiz, int valor){
+    if(raiz == NULL){
+        No *novo = (No*)malloc(sizeof(No));
+        novo->conteudo = valor;
+        novo->left = NULL;
+        novo->right = NULL;
+        return novo;
+    }
+    else{
+        if(valor < raiz->conteudo)
+            raiz->left = inserir(raiz->left, valor);
+        if(valor > raiz->conteudo)
+            raiz->right = inserir(raiz->right, valor);    
+    }
+
+}
+void imprimir( No *raiz){
+    if(raiz != NULL){
+        imprimir(raiz->left);
+        printf("%d", raiz->conteudo);
+        imprimir(raiz->right);
+    }
+}
+
+int main(int argc, char const *argv[])
+{
+int op, valor;
+ArvB arv;
+arv.raiz = NULL;
+
+do{
+    printf("\n 0 - sair\n 1 - inserir a comparação das arvores \n 2 - imprimir ");
+    scanf("%d", &op);
+
+    switch(op)
+    {
+    case 0:
+        printf("Saindo...");
+        break;
+    case 1:
+        printf("digite um valor: ");
+        scanf("%d", &valor);
+        arv.raiz = inserir(arv.raiz, valor);
+        break;
+    case 2:
+        printf("imprimindo ...");
+        imprimir(arv.raiz);
+        break;    
+    default:
+        printf("opcao invalida");
+        break;
+    }
+}while(op != 0);
+
+}
