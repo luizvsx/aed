@@ -1,0 +1,133 @@
+/*1- Implementar os algoritmos de ordenação Insertion Sort, Selection Sort, Quick Sort e Merge Sort.
+2- O programa deve solicitar o tamanho do vetoror de números (n) que será ordenado
+3- O programa deve preencher um vetoror de tamanho n com números aleatórios. Usar srand(time(NULL)); no inicio do programa.
+4- Faça um código que verifica se o resultado vetor por cada algoritmo de ordenação está correto.
+5- Use a melhor lib (defina a melhor no item 7) para calcular quanto tempo cada algoritmo
+ de ordenação levou para terminar: https://levelup.gitconnected.com/8-ways-to-measure-execution-time-in-c-c-48634458d0f9
+6- No 1:1 vou perguntar sobre questões de desempenho relacionadas a esse exercício, então pense sobre desempenho,
+ otimizações, avaliação de tempo, complexidade, hardware, etc
+7- Faça teste de leaks de memória.*/
+
+//criar alhoritmo de ordenação insertionsort
+insertionsort(int vetor[], int n){
+    int i, j, tmp;
+    for(i = 1; i < n; i++){
+        tmp = vetor[i];
+        for(j = i; j > 0 && tmp < vetor[j-1]; j--)
+            vetor[j] = vetor[j-1];
+        vetor[j] = tmp;
+    }
+}
+
+//criar algoritmo de ordenação quicksort
+quicksort(int vetor[], int n){
+    int i, j, pivo, tmp;
+    if(n < 2)
+        return;
+    pivo = vetor[n/2];
+    for(i = 0, j = n-1;; i++, j--){
+        while(vetor[i] < pivo)
+            i++;
+        while(pivo < vetor[j])
+            j--;
+        if(i >= j)
+            break;
+        tmp = vetor[i];
+        vetor[i] = vetor[j];
+        vetor[j] = tmp;
+    }
+    quicksort(vetor, i);
+    quicksort(vetor + i, n - i);
+}
+
+//criar algoritmo de ordenação selectionsort
+selectionsort(int vetor[], int n){
+    int min, tmp,i ,j, min_id;
+    for(i = 0; i < n-1; i++){
+        min = vetor[i];
+        min_id = i;
+            for (j = i+1; j < n; j++){
+                if(vetor[j] < min){
+                    min = vetor[j];
+                    min_id = j;
+                }
+            }
+            tmp = vetor[i];
+            vetor[i] = vetor[min_id];
+            vetor[min_id] = tmp;
+            min_id = i+1;
+    }
+}
+//criar algoritmo de ordenação mergesort
+mergesort(int vetor[], int n){
+    int i, j, k, metade, *tmp;
+    if(n < 2)
+        return;
+    metade = n/2;
+    mergesort(vetor, metade);
+    mergesort(vetor + metade, n - metade);
+    tmp = (int*)malloc(n * sizeof(int));
+    for(i = 0, j = metade, k = 0; k < n; k++){
+        tmp[k] = j == n ? vetor[i++]
+        : i == metade ? vetor[j++]
+        : vetor[j] < vetor[i] ? vetor[j++]
+        : vetor[i++];
+    }
+    for(i = 0; i < n; i++){
+        vetor[i] = tmp[i];
+    }
+    free(tmp);
+}
+   
+verificar_ordem(int vetor[], int tamanho) {
+        int i;
+        for (i = 0; i < tamanho-1; i++) {
+            if (vetor[i] > vetor[i+1]);
+          
+        }
+ }
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+
+int main() {
+    int TAMANHO = 0;
+    printf("defina o tamanho do vetor: ");
+    scanf("%d", &TAMANHO);
+    int vetor[TAMANHO];
+    int i;
+    
+    // semente para a função rand()
+    srand(time(NULL));
+
+    // gerando os números aleatórios e armazenando no vetor
+    for (i = 0; i < TAMANHO; i++) {
+        vetor[i] = rand();
+    }
+
+    // exibindo o vetor
+    for (i = 0; i < TAMANHO; i++) {
+        printf("%d ", vetor[i]);
+    }
+    printf("\n");
+    mergesort(vetor, TAMANHO);
+    for(int i = 0; i < TAMANHO; i++)
+    printf(" %d ", vetor[i]);
+    
+        if (verificar_ordem(vetor, TAMANHO)) {
+            printf("\n O vetor esta ordenado.\n");
+        } else {
+            printf("\n O vetor não esta ordenado.\n");
+        }
+
+        }
+    
+
+
+
+
+
+
+
