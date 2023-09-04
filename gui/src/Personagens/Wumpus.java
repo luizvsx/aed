@@ -1,10 +1,9 @@
 package Personagens;
 
-public class Wumpus extends Personagem {
+public class Wumpus {
 	private int nivel;
 
-	public Wumpus(String nome,int vitalidade, int nivel ) {
-		super(nome, vitalidade);
+	public Wumpus(int nivel ) {
                 this.nivel  = nivel;      
 	}
         
@@ -26,6 +25,6 @@ public class Wumpus extends Personagem {
 	public void imprimir() {
 		System.out.println("#####################");
 		System.out.println("# Dados do Vilao");
-		super.imprimir();
+		
 	}
 }

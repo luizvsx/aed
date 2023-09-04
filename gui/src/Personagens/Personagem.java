@@ -20,7 +20,7 @@ public abstract class Personagem {
 	}
 	
 	public String pegaNome() {
-		return nome;
+		return this.nome;
 	}
 	
 	public abstract int VitalidadeMax();

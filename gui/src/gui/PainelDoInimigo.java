@@ -10,7 +10,7 @@ import javax.swing.JPanel;
 
 import personagens.Personagem;
 import Personagens.Wumpus;
-import Personagens.NovoWumpus;
+
 
 
 
@@ -29,13 +29,7 @@ public class PainelDoInimigo extends JPanel{
 		add(energia);
 	}
 	
-	public void atualizar(Personagem vilao) {
-		nome.setText("Nome: " + Agente.pegaNome());
-		energia.setText("Energia: " + Agente.pegaEnergia() + " / " + vilao.pegaEnergiaMaxima());
-	}
+	
 
-	public void limpar() {
-		nome.setText("Nome: ");
-		energia.setText("Energia: ");
-	}
+	
 }
