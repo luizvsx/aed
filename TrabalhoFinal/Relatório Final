@@ -1,0 +1,26 @@
+Resumo:
+
+O jogo implementado nesse trabalho final, foi um tabuleiro de 15x15, que o objetivo principal era um personagem no caso chamando arqueiro, era encontrar o o ouro pelo mapa do tabuleiro 
+sem encontrar os monstros e cair no poço, assim depois de encontrar o ouro, voltar para posição inicial.
+
+O inicio da implementação foi a criação de todas as classes dos objetos que pertenciam ao jogo, criando uma classe generalista como abstrata e seus objetos como um especialização delas.
+Em seguida, comecei a contruir a interface gráfica, primeiramente foi o tabuleiro, em seguidas nos personagens, objetos e obstáculos.
+
+Conceitos de poo:
+foram criada cada Classe superior como generalista, e os objetos criado a partir dela, assim promovendo dois pilares da poo, que é a Herança e polimorfismo e tb classe abstrata.
+
+PASSO A PASSO:
+De inicio irá aparecer uma janela com o menu inicial, que contem botões para iniciar o jogo, escolher a dificuldade, debug para mostrar o mapa, e sair, para sair do jogo.
+quando o botao de jogar e "clicado" o jogo de inicia abrindo a janela do tabuleiro com suas respectivas informações do Personagem arqueiro na posição inicial. E também uma
+janela com botões para movimentação do arqueiro e ações dentro do jogo de tabuleiro
+
+
+Dificuldade:
+Criar a movimentação do arqueiro, conseguir contruir o método debug.
+
+Conclusao:
+Tive bastante de dificuldades nos primeiros dias, que acabei criando muitos projetos, e não conseguindo ir até o fim com eles, desistia e criava outro do inicio.
+no último que estou apresentando foi o máximo que consegui fazer até o tempo de entrega.
+
+Projetos futuros:
+Nas férias vou arrumar todas as funções que faltaram para terminar e melhorar mais esse jogo, para conseguir criar outros com mais facilidade.
